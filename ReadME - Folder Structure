@@ -6,8 +6,7 @@ myschedule-backend/
     ├── main/
     │   ├── java/
     │   │   └── com/
-    │   │       └── enterprise/
-    │   │           └── myschedule/
+    │   │        └── myschedule/
     │   │               ├── MyScheduleApplication.java
     │   │               ├── infrastructure/
     │   │               │   ├── config/              # Infrastructure beans (JPA, Redis, Async, Swagger)
