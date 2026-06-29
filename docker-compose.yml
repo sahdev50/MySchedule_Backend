@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  myschedule-postgres:
+    image: postgres:16-alpine
+    container_name: myschedule-db
+    environment:
+      POSTGRES_DB: myschedule
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root_password_123
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5434:5434"
+    command: -c 'shared_buffers=256MB' -c 'max_connections=200'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d myschedule"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  myschedule-redis:
+    image: redis:7-alpine
+    container_name: myschedule-cache
+    ports:
+      - "6379:6379"
+    command: redis-server --save 60 1 --loglevel warning
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  postgres_data:
+  redis_data:

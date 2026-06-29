@@ -1,0 +1,43 @@
+myschedule-backend/
+├── pom.xml
+├── Dockerfile
+├── docker-compose.yml
+└── src/
+    ├── main/
+    │   ├── java/
+    │   │   └── com/
+    │   │       └── enterprise/
+    │   │           └── myschedule/
+    │   │               ├── MyScheduleApplication.java
+    │   │               ├── infrastructure/
+    │   │               │   ├── config/              # Infrastructure beans (JPA, Redis, Async, Swagger)
+    │   │               │   ├── security/            # SecurityFilterChain, JWT filters, Custom PermissionEvaluator
+    │   │               │   ├── cache/               # Redis configuration, Cache managers, Eviction policies
+    │   │               │   ├── web/                 # GlobalExceptionHandler, RFC7807 mappers, Interceptors
+    │   │               │   ├── logging/             # CorrelationID filters, AOP logging aspects
+    │   │               │   └── persistence/         # JPA Auditing config, Hibernate physical naming strategies
+    │   │               ├── shared/
+    │   │               │   ├── domain/              # AggregateRoot, BaseEntity, ValueObject markers
+    │   │               │   ├── exception/           # Abstract DomainException, BusinessException hierarchy
+    │   │               │   ├── result/              # Result<T> Monad pattern implementation
+    │   │               │   └── event/               # DomainEvent interface and asynchronous event publishers
+    │   │               └── modules/                 # Bounded Contexts
+    │   │                   ├── identity/            # Auth, Users, Roles, Permissions, JWT tokens
+    │   │                   │   ├── domain/          # Entities: User, Role; Value Objects: Email, PasswordHash
+    │   │                   │   ├── application/     # Commands, Queries, UseCase interfaces, DTOs
+    │   │                   │   └── infrastructure/  # Controllers, JPA Repositories, MapStruct Mappers
+    │   │                   ├── organization/        # Stores, Locations, Departments
+    │   │                   ├── workforce/           # Employees, Skills, Availability, Employment Details
+    │   │                   ├── scheduling/          # Schedules, Shifts, Templates, Conflicts, Engine
+    │   │                   ├── commerce/            # Daily/Hourly Sales, Forecasts
+    │   │                   ├── traffic/             # Guest Counts, Peak Hours
+    │   │                   ├── analytics/           # Labor Costs, Utilization Metrics, Reporting Aggregators
+    │   │                   ├── notifications/       # Email, SMS, Push Dispatchers
+    │   │                   └── auditing/            # Immutable Action Logs
+    │   └── resources/
+    │       ├── application.yml
+    │       ├── application-prod.yml
+    │       └── db/
+    │           └── migration/                       # Flyway versioned SQL migrations (V1__init.sql, etc.)
+    └── test/
+        └── java/                                    # Unit, Integration, and Testcontainers test suites

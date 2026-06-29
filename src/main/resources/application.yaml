@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: MySchedule
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/myschedule
+    username: postgres
+    password: root_password_123
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+
+  jpa:
+    open-in-view: false # CRITICAL: Prevents N+1 database locks in web threads
+    hibernate:
+      ddl-auto: validate # Flyway owns the schema; Hibernate must only validate it
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 50 # Enables high-performance JDBC batch inserts
+        order_inserts: true
+        order_updates: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  cache:
+    type: redis
+
+server:
+  port: 8080
+  error:
+    include-message: always
+
+logging:
+  level:
+    com.enterprise.myschedule: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: WARN
